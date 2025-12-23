@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <title>مدرسه تدبیر - سامانه مدیریت</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- استایل کلی صفحه -->
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #1976d2;
+            color: #fff;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #appTitle {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #headerInfo {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            font-size: 13px;
+        }
+        #typeWriter {
+            font-weight: bold;
+        }
+        #userGrade {
+            background: rgba(255,255,255,0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        #dateTime {
+            font-size: 12px;
+        }
+        #headerButtons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .iconButton {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #bellButton, #menuButton {
+            background: #fff;
+        }
+
+        main {
+            padding: 16px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+        .hidden {
+            display: none !important;
+        }
+        #loginCard {
+            max-width: 420px;
+            margin: 50px auto;
+        }
+        label {
+            display: block;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 6px 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+        button.primary {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border: none;
+            background: #1976d2;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        button.danger {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border: none;
+            background: #d32f2f;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        button.secondary {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border: 1px solid #1976d2;
+            background: #fff;
+            color: #1976d2;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .list {
+            margin-top: 8px;
+        }
+        .list-item {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            background: #eee;
+            margin-left: 4px;
+        }
+        .badge-green {
+            background: #c8e6c9;
+        }
+        .badge-red {
+            background: #ffcdd2;
+        }
+        #menuPanel, #notificationPanel, .modal {
+            position: fixed;
+            top: 50px;
+            right: 10px;
+            width: 280px;
+            max-height: 70vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+            padding: 12px;
+        }
+        #menuPanel.hidden, #notificationPanel.hidden {
+            display: none;
+        }
+        .menu-item {
+            padding: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+        .menu-item:hover {
+            background: #f0f0f0;
+        }
+        .notification-item {
+            font-size: 12px;
+            border-bottom: 1px solid #eee;
+            padding: 6px 0;
+        }
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        .modal {
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+        }
+        .modal-header {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .modal-actions {
+            text-align: left;
+            margin-top: 12px;
+        }
+        .flex {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .small {
+            font-size: 11px;
+            color: #666;
+        }
+        #jitsiWrapper {
+            margin-top: 16px;
+        }
+        #jitsiContainer {
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+
+    <!-- اسکریپت Jitsi (برای جلسات آنلاین) -->
+    <script src="https://meet.jit.si/external_api.js"></script>
+</head>
+
+<body>
+
+  <header>
+      <div id="appTitle">سامانه مدرسه تدبیر</div>
+  
+      <div id="headerInfo">
+          <span id="typeWriter"></span>
+          <span id="userGrade"></span>
+          <span id="dateTime"></span>
+      </div>
+  
+      <div id="headerButtons">
+          <button id="bellButton" class="iconButton">🔔</button>
+          <button id="menuButton" class="iconButton">☰</button>
+      </div>
+  </header>
+  
+  <main>
+  
+      <!-- صفحه ورود -->
+      <div id="loginCard" class="card">
+          <h3>ورود به سامانه</h3>
+          <label>نام کاربری
+              <input id="loginUsername">
+          </label>
+          <label>رمز عبور
+              <input id="loginPassword" type="password">
+          </label>
+          <button id="loginButton" class="primary">ورود</button>
+      </div>
+  
+      <!-- محیط کاری -->
+      <div id="workspace" class="hidden">
+          <div id="workspaceContent"></div>
+  
+          <!-- Jitsi -->
+          <div id="jitsiWrapper" class="hidden card">
+              <div class="flex-between">
+                  <b>جلسه آنلاین</b>
+                  <button class="danger" id="closeJitsiBtn">خروج از جلسه</button>
+              </div>
+              <div id="jitsiContainer"></div>
+          </div>
+      </div>
+  
+  </main>
+  
+  <!-- پنل نوتیف -->
+  <div id="notificationPanel" class="hidden">
+      <h4>اعلان‌ها</h4>
+      <div id="notificationList"></div>
+      <button id="clearNotificationsBtn" class="danger">پاک کردن اعلان‌ها</button>
+  </div>
+  
+  <!-- منوی سه‌نقطه -->
+  <div id="menuPanel" class="hidden"></div>
+  
+  <!-- مودال تأیید -->
+  <div id="modalConfirm" class="modal hidden">
+      <div class="modal-header" id="modalConfirmTitle"></div>
+      <div id="modalConfirmBody"></div>
+      <div class="modal-actions">
+          <button id="modalConfirmOk" class="primary">تأیید</button>
+          <button id="modalConfirmCancel" class="secondary">لغو</button>
+      </div>
+  </div>
+  
+  </body>
+  
+
+<script>
+/* ========== ثابت‌ها و داده اولیه ========== */
+const SCHOOL_NAME = "مدرسه تدبیر";
+const MAX_USERS = 400;
+const GRADES = ["هفتم", "هشتم", "نهم"];
+const SUBJECTS_BY_GRADE = {
+  "هفتم": ["تفکر به سبک زندگی","ریاضی","علوم","فارسی","قرآن","نگارش","مطالعات اجتماعی","پیام‌های آسمانی"],
+  "هشتم": ["تفکر به سبک زندگی","ریاضی","علوم","فارسی","قرآن","نگارش","مطالعات اجتماعی","پیام‌های آسمانی"],
+  "نهم": ["تفکر به سبک زندگی","ریاضی","علوم","فارسی","قرآن","نگارش","مطالعات اجتماعی","پیام‌های آسمانی"]
+};
+const SUBJECT_TRANSLATIONS = {
+  "ریاضی": "Mathematics",
+  "علوم": "Science",
+  "فارسی": "PersianLiterature",
+  "قرآن": "QuranStudies",
+  "نگارش": "Writing",
+  "مطالعات اجتماعی": "SocialStudies",
+  "پیام‌های آسمانی": "IslamicStudies"
+};
+const DB_KEY = "tadbir_school_db_final_full";
+
+/* ========== دیتابیس در localStorage ========== */
+function loadDB(){
+  const raw = localStorage.getItem(DB_KEY);
+  if(raw){
+    try { return JSON.parse(raw); } catch(e){ console.error(e); }
+  }
+  const db = {
+    users: [
+      { id:"u_admin",   username:"admin",     password:"admin123", role:"manager", isSupervisor:false, fullName:"حمیدرضا مرادی", grade:null, classNumber:null, subjects:[], gradeTeaching:null, teachingGrades:[], teachingClasses:{} },
+      { id:"u_yousefi", username:"yousefi_s",password:"1234",     role:"teacher", isSupervisor:true,  fullName:"علی‌اکبر یوسفی", grade:null, classNumber:null, subjects:[], gradeTeaching:null, teachingGrades:[], teachingClasses:{} },
+      { id:"u_karimi",  username:"karimi_t", password:"1234",     role:"teacher", isSupervisor:false, fullName:"سارا کریمی",     grade:null, classNumber:null, subjects:["علوم"],  gradeTeaching:"هفتم", teachingGrades:["هفتم"], teachingClasses:{"هفتم":[1]} },
+      { id:"u_sadeghi", username:"sadeghi_t",password:"1234",     role:"teacher", isSupervisor:false, fullName:"مهدی صادقی",     grade:null, classNumber:null, subjects:["ریاضی"], gradeTeaching:"هشتم", teachingGrades:["هشتم"], teachingClasses:{"هشتم":[1]} },
+      { id:"u_sharifi", username:"sharifi_t",password:"1234",     role:"teacher", isSupervisor:false, fullName:"نرگس شریفی",     grade:null, classNumber:null, subjects:["فارسی"], gradeTeaching:"نهم",  teachingGrades:["نهم"], teachingClasses:{"نهم":[1]} },
+      { id:"u_arian7",  username:"arian7",   password:"1234",     role:"student", isSupervisor:false, fullName:"آرین محمدی",     grade:"هفتم", classNumber:1, subjects:[], gradeTeaching:null },
+      { id:"u_parsa8",  username:"parsa8",   password:"1234",     role:"student", isSupervisor:false, fullName:"پارسا احمدی",    grade:"هشتم", classNumber:1, subjects:[], gradeTeaching:null },
+      { id:"u_amirali9",username:"amirali9", password:"1234",     role:"student", isSupervisor:false, fullName:"امیرعلی رضایی",  grade:"نهم",  classNumber:1, subjects:[], gradeTeaching:null }
+    ],
+    books:{},
+    sessions:[],             // {id,grade,classNumber,subject,teacherId,active,roomName}
+    homeworksFromTeacher:[], // {id,teacherId,grade,classNumber,subject,text,files[],createdAt}
+    homeworksFromStudent:[], // {id,studentId,teacherId,grade,classNumber,subject,text,files[],createdAt}
+    feedbacks:[],
+    attendance:[],
+    notifications:[]
+  };
+  GRADES.forEach(g=>{
+    db.books[g]={};
+    SUBJECTS_BY_GRADE[g].forEach(s=>db.books[g][s]="");
+  });
+  saveDB(db);
+  return db;
+}
+function saveDB(db){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+let db = loadDB();
+
+/* ========== وضعیت کاربر ========== */
+let currentUser = null;
+let currentView = null;
+
+/* ========== ابزار عمومی ========== */
+function nowString(){
+  const d=new Date();
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  const h=String(d.getHours()).padStart(2,"0"), min=String(d.getMinutes()).padStart(2,"0");
+  return `${day}/${m}/${y} - ${h}:${min}`;
+}
+function createId(p){ return p+"_"+Math.random().toString(36).substring(2,10); }
+function findUserById(id){ return db.users.find(u=>u.id===id)||null; }
+function findUserByUsername(u){ return db.users.find(x=>x.username===u)||null; }
+function getUserDisplayName(u){ return u.fullName || u.username; }
+function getTeacherGrades(u){
+  if(Array.isArray(u.teachingGrades) && u.teachingGrades.length) return u.teachingGrades;
+  if(u.gradeTeaching) return [u.gradeTeaching];
+  return [];
+}
+function getTeacherClassesForGrade(u, g){
+  if(u.teachingClasses && u.teachingClasses[g]) return u.teachingClasses[g];
+  return [];
+}
+
+/* ========== نوتیفیکیشن‌ها ========== */
+function sendNotificationToUser(uid,text){
+  db.notifications.push({id:createId("notif"),targetUserId:uid,text,createdAt:nowString()});
+  saveDB(db);
+  if(currentUser && currentUser.id===uid) renderNotifications();
+}
+function sendNotificationToUsers(uids,text){ uids.forEach(id=>sendNotificationToUser(id,text)); }
+function getNotificationsForCurrentUser(){
+  if(!currentUser) return [];
+  return db.notifications
+    .filter(n=>n.targetUserId===currentUser.id)
+    .sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+}
+function resetDynamicData(){
+  db.sessions=[];
+  db.homeworksFromTeacher=[];
+  db.homeworksFromStudent=[];
+  db.notifications=[];
+  saveDB(db);
+  alert("داده‌های پویا (جلسات، تکالیف، اعلان‌ها) پاک شدند.");
+}
+
+/* ========== هدر: تایپ، زمان، نقش ========== */
+let typeWriterIndex=0,typeWriterText="";
+function startTypeWriter(){
+  const el=document.getElementById("typeWriter");
+  if(!currentUser){ el.textContent=""; return; }
+  typeWriterText=`سلام ${getUserDisplayName(currentUser)} عزیز 👋`;
+  typeWriterIndex=0; el.textContent="";
+  const interval=setInterval(()=>{
+    if(typeWriterIndex<typeWriterText.length) el.textContent+=typeWriterText.charAt(typeWriterIndex++);
+    else clearInterval(interval);
+  },100);
+}
+function updateDateTime(){
+  const el=document.getElementById("dateTime");
+  const d=new Date();
+  const days=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
+  const dayName=days[d.getDay()];
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  const h=String(d.getHours()).padStart(2,"0"), min=String(d.getMinutes()).padStart(2,"0");
+  el.textContent=`${dayName} - ${day}/${m}/${y} - ${h}:${min}`;
+}
+setInterval(updateDateTime,1000); updateDateTime();
+function updateUserGradeHeader(){
+  const el=document.getElementById("userGrade");
+  if(!currentUser){ el.textContent=""; return; }
+  if(currentUser.role==="student"){
+    el.textContent=`پایه: ${currentUser.grade||"-"} | کلاس: ${currentUser.classNumber||"-"}`;
+  }else if(currentUser.role==="teacher"){
+    const grades=getTeacherGrades(currentUser);
+    const gradesStr=grades.length?(" | پایه‌های تدریس: "+grades.join("، ")):"";
+    el.textContent=`کادر مدرسه${gradesStr} ${currentUser.isSupervisor?"| ناظم":""}`;
+  }else if(currentUser.role==="manager"){
+    el.textContent=`مدیر ${SCHOOL_NAME}`;
+  }else el.textContent="";
+}
+
+/* ========== لاگین / لاگ‌اوت ========== */
+const loginCard=document.getElementById("loginCard");
+const workspace=document.getElementById("workspace");
+const workspaceContent=document.getElementById("workspaceContent");
+
+document.getElementById("loginButton").addEventListener("click",()=>{
+  const u=document.getElementById("loginUsername").value.trim();
+  const p=document.getElementById("loginPassword").value;
+  const user=findUserByUsername(u);
+  if(!user || user.password!==p){ alert("نام کاربری یا رمز عبور اشتباه است."); return; }
+  currentUser=user;
+  loginCard.classList.add("hidden");
+  workspace.classList.remove("hidden");
+  startTypeWriter();
+  updateUserGradeHeader();
+  renderWorkspaceMain();
+  renderMenu();
+  renderNotifications();
+});
+function logout(){
+  currentUser=null;
+  workspace.classList.add("hidden");
+  loginCard.classList.remove("hidden");
+  document.getElementById("typeWriter").textContent="";
+  document.getElementById("userGrade").textContent="";
+  closeJitsi();
+}
+
+/* ========== نوتیف UI ========== */
+const notificationPanel=document.getElementById("notificationPanel");
+const notificationList=document.getElementById("notificationList");
+const bellButton=document.getElementById("bellButton");
+const clearNotificationsBtn=document.getElementById("clearNotificationsBtn");
+bellButton.addEventListener("click",()=>{
+  if(!currentUser) return;
+  notificationPanel.classList.toggle("hidden");
+  document.getElementById("menuPanel").classList.add("hidden");
+  renderNotifications();
+});
+clearNotificationsBtn.addEventListener("click",()=>{
+  if(!currentUser) return;
+  db.notifications=db.notifications.filter(n=>n.targetUserId!==currentUser.id);
+  saveDB(db);
+  renderNotifications();
+});
+function renderNotifications(){
+  if(!currentUser) return;
+  notificationList.innerHTML="";
+  const items=getNotificationsForCurrentUser();
+  if(items.length===0){
+    notificationList.innerHTML="<div class='small'>اعلانی وجود ندارد.</div>";
+    return;
+  }
+  items.forEach(n=>{
+    const div=document.createElement("div");
+    div.className="notification-item";
+    div.innerHTML=`<div>${n.text}</div><div class="small">${n.createdAt}</div>`;
+    notificationList.appendChild(div);
+  });
+}
+
+/* ========== منوی سه‌نقطه ========== */
+const menuPanel=document.getElementById("menuPanel");
+const menuButton=document.getElementById("menuButton");
+menuButton.addEventListener("click",()=>{
+  if(!currentUser) return;
+  menuPanel.classList.toggle("hidden");
+  notificationPanel.classList.add("hidden");
+});
+function renderMenu(){
+  if(!currentUser) return;
+  menuPanel.innerHTML="";
+  const items=[];
+  items.push({key:"workspace",label:"میز کار"});
+  items.push({key:"books",label:"دانلود کتاب‌های درسی"});
+  items.push({key:"profile",label:"پروفایل (تغییر رمز)"});
+  if(currentUser.role==="teacher" || currentUser.role==="manager"){
+    items.push({key:"teacher_homework_send",label:"ارسال تکلیف به دانش‌آموزان"});
+    items.push({key:"teacher_homework_view",label:"مشاهده تکلیف دانش‌آموز"});
+    items.push({key:"teacher_feedback",label:"بازخورد دادن (حضور، نمره، پرسش)"});
+    items.push({key:"reset_db",label:"پاک کردن داده‌های پویا"});
+  }
+  if(currentUser.role==="student"){
+    items.push({key:"student_homework_view",label:"مشاهده تکلیف معلم"});
+    items.push({key:"student_homework_send",label:"ارسال تکلیف به معلم"});
+    items.push({key:"student_feedback_view",label:"بازخورد معلم"});
+  }
+  if(currentUser.role==="manager"){
+    items.push({key:"manage_users",label:"مدیریت دانش‌آموزان و کادر مدرسه (افزودن/حذف/ویرایش)"});
+  }
+  // لیست دانش‌آموزان برای معلم و ناظم معلم
+  if ((currentUser.role==="teacher" && staffCanTeach(currentUser)) || 
+      (currentUser.isSupervisor && staffCanTeach(currentUser))) {
+    items.push({key:"student_list",label:"لیست دانش‌آموزان"});
+  }
+  items.push({key:"logout",label:"خروج از سامانه"});
+  items.forEach(it=>{
+    const div=document.createElement("div");
+    div.className="menu-item";
+    div.textContent=it.label;
+    div.addEventListener("click",()=>{
+      menuPanel.classList.add("hidden");
+      handleMenuClick(it.key);
+    });
+    menuPanel.appendChild(div);
+  });
+}
+function handleMenuClick(key){
+  currentView = key;
+  if(key==="workspace") renderWorkspaceMain();
+  else if(key==="books") renderBooks();
+  else if(key==="profile") renderProfile();
+  else if(key==="teacher_homework_send") renderTeacherHomeworkSend();
+  else if(key==="teacher_homework_view") renderTeacherHomeworkView();
+  else if(key==="teacher_feedback") renderTeacherFeedback();
+  else if(key==="student_homework_view") renderStudentHomeworkView();
+  else if(key==="student_homework_send") renderStudentHomeworkSend();
+  else if(key==="student_feedback_view") renderStudentFeedbackView();
+  else if(key==="manage_users") renderManageUsers();
+  else if(key==="reset_db") showConfirm("پاک کردن داده‌ها","آیا مطمئن هستید؟",resetDynamicData);
+  else if(key==="student_list") renderStudentListPage();
+  else if(key==="logout") logout();
+}
+
+/* ========== میز کار ========== */
+function renderWorkspaceMain(){
+  currentView="workspace";
+  if(!currentUser) return;
+  if(currentUser.role==="student") renderStudentWorkspace();
+  else if(currentUser.role==="teacher" || currentUser.role==="manager") renderStaffWorkspace();
+}
+function renderStudentWorkspace(){
+  const grade=currentUser.grade;
+  if(!grade){
+    workspaceContent.innerHTML="<h3>میز کار دانش‌آموز</h3><p>پایه شما تنظیم نشده است.</p>";
+    return;
+  }
+  const subjects=SUBJECTS_BY_GRADE[grade]||[];
+  workspaceContent.innerHTML=`<h3>میز کار دانش‌آموز - پایه ${grade}</h3><p class="muted">لیست درس‌ها و وضعیت جلسه‌ها:</p>`;
+  const container=document.createElement("div");
+  subjects.forEach(sub=>{
+    const session=db.sessions.find(s=>s.grade===grade && s.classNumber===currentUser.classNumber && s.subject===sub && s.active);
+    const teacherForSubject=db.users.find(u=>u.role!=="student" && u.subjects && u.subjects.includes(sub) && (getTeacherGrades(u)||[]).includes(grade));
+    const teacherName=teacherForSubject?getUserDisplayName(teacherForSubject):"نامشخص";
+    const div=document.createElement("div");
+    div.className="card";
+    let btn="";
+    if(session){
+      btn=`<button class="primary" onclick="joinSession('${session.id}')">پیوستن به جلسه</button>`;
+    }else{
+      btn=`<button class="secondary" disabled>در حال حاضر جلسه‌ای فعال نیست</button>`;
+    }
+    div.innerHTML=`
+      <div class="flex-between">
+        <div>
+          <b>درس: ${sub}</b><br>
+          <span class="small">معلم: ${teacherName}</span>
+        </div>
+        <div>${btn}</div>
+      </div>`;
+    container.appendChild(div);
+  });
+  workspaceContent.appendChild(container);
+}
+function staffCanTeach(u){ return (getTeacherGrades(u).length>0) && u.subjects && u.subjects.length>0; }
+
+function renderStaffWorkspace(){
+  const u=currentUser;
+  const isManager=(u.role==="manager");
+  workspaceContent.innerHTML=`<h3>میز کار ${isManager?"مدیر / کادر مدرسه":"کادر مدرسه"}</h3>`;
+
+  // مدیر: کنترل کلی (نمونه ساده)
+  if(isManager){
+    const card=document.createElement("div");
+    card.className="card";
+    card.innerHTML="<b>کنترل جلسات همهٔ پایه‌ها</b>";
+    GRADES.forEach(g=>{
+      const subs=SUBJECTS_BY_GRADE[g]||[];
+      subs.forEach(sub=>{
+        const activeSessions=db.sessions.filter(s=>s.grade===g && s.subject===sub && s.active);
+        const div=document.createElement("div");
+        div.className="card";
+        let info=`<span class="small">${activeSessions.length?"("+activeSessions.length+" جلسه فعال)":"(بدون جلسه)"}</span>`;
+        div.innerHTML=`پایه: ${g} | درس: ${sub} ${info}`;
+        card.appendChild(div);
+      });
+    });
+    workspaceContent.appendChild(card);
+  }
+
+  // ناظم بدون درس: مدیریت همهٔ پایه‌ها/درس‌ها/کلاس‌ها
+  if (u.isSupervisor && !staffCanTeach(u)) {
+
+    const info=document.createElement("div");
+    info.className="card";
+    info.innerHTML="<b>ناظم</b><br><span class='small'>می‌توانید تمام پایه‌ها، تمام درس‌ها و تمام کلاس‌ها را مدیریت کنید.</span>";
+    workspaceContent.appendChild(info);
+
+    GRADES.forEach(g=>{
+      const classes = [...new Set(
+        db.users.filter(s=>s.role==="student" && s.grade===g).map(s=>s.classNumber)
+      )];
+
+      const subs=SUBJECTS_BY_GRADE[g]||[];
+      const c=document.createElement("div");
+      c.className="card";
+      c.innerHTML=`<b>پایه ${g}</b>`;
+
+      classes.forEach(cls=>{
+        const classBox=document.createElement("div");
+        classBox.className="card";
+        classBox.innerHTML=`<b>کلاس ${cls}</b>`;
+
+        subs.forEach(sub=>{
+          const session=db.sessions.find(
+            s=>s.grade===g && s.classNumber===cls && s.subject===sub && s.active
+          );
+
+          const div=document.createElement("div");
+          div.className="flex-between";
+
+          let btn="";
+          if(session){
+            btn = `
+              <button class="secondary" onclick="endSession('${session.id}')">پایان جلسه</button>
+              <button class="primary" onclick="joinSession('${session.id}')">ورود</button>`;
+          } else {
+            btn = `<button class="primary" onclick="startSession('${g}','${sub}',${cls},'${u.id}')">شروع جلسه</button>`;
+          }
+
+          div.innerHTML = `
+            <span>${sub}</span>
+            <div>${btn}</div>
+          `;
+          classBox.appendChild(div);
+        });
+
+        c.appendChild(classBox);
+      });
+
+      workspaceContent.appendChild(c);
+    });
+  }
+
+  // معلم / ناظم با درس
+  if(staffCanTeach(u)){
+    const grades=getTeacherGrades(u);
+
+    const gradeSelector = document.createElement("select");
+    gradeSelector.className = "card";
+    gradeSelector.style.padding = "8px";
+    gradeSelector.innerHTML =
+      `<option value="">انتخاب پایه</option>` +
+      grades.map(g => `<option value="${g}">${g}</option>`).join("");
+    workspaceContent.appendChild(gradeSelector);
+
+    const classSelector = document.createElement("select");
+    classSelector.className = "card";
+    classSelector.style.padding = "8px";
+    classSelector.innerHTML = `<option value="">ابتدا پایه را انتخاب کنید</option>`;
+    workspaceContent.appendChild(classSelector);
+
+    const container = document.createElement("div");
+    container.className = "card";
+    container.innerHTML = `<b>جلسات معلمی شما</b><div class="small">ابتدا پایه و کلاس را انتخاب کنید</div>`;
+    workspaceContent.appendChild(container);
+
+    gradeSelector.addEventListener("change", () => {
+      const grade = gradeSelector.value;
+      if (!grade) {
+        classSelector.innerHTML = `<option value="">ابتدا پایه را انتخاب کنید</option>`;
+        container.innerHTML = `<b>جلسات معلمی شما</b><div class="small">ابتدا پایه و کلاس را انتخاب کنید</div>`;
+        return;
+      }
+      const classes = getTeacherClassesForGrade(u, grade);
+      classSelector.innerHTML =
+        `<option value="">انتخاب کلاس</option>` +
+        classes.map(c => `<option value="${c}">کلاس ${c}</option>`).join("");
+      container.innerHTML = `<b>جلسات معلمی شما</b><div class="small">لطفاً کلاس را انتخاب کنید</div>`;
+    });
+
+    classSelector.addEventListener("change", () => {
+      const grade = gradeSelector.value;
+      const classNum = classSelector.value;
+      if (!grade || !classNum) {
+        container.innerHTML = `<b>جلسات معلمی شما</b><div class="small">ابتدا پایه و کلاس را انتخاب کنید</div>`;
+        return;
+      }
+
+      container.innerHTML = `<b>جلسات معلمی شما (پایه ${grade} - کلاس ${classNum})</b>`;
+      u.subjects.forEach(sub => {
+        const session = db.sessions.find(
+          s => s.grade === grade && s.classNumber === Number(classNum) && s.subject === sub && s.active
+        );
+
+        const div = document.createElement("div");
+        div.className = "flex-between";
+        let btn = "";
+        if (session) {
+          btn = `
+            <button class="secondary" onclick="endSession('${session.id}')">پایان جلسه</button>
+            <button class="primary" onclick="joinSession('${session.id}')">ورود به جلسه</button>`;
+        } else {
+          btn = `<button class="primary" onclick="startSession('${grade}','${sub}',${classNum},'${u.id}')">شروع جلسه</button>`;
+        }
+
+        div.innerHTML = `
+          <span>درس: ${sub}</span>
+          <div>${btn}</div>
+        `;
+        container.appendChild(div);
+      });
+    });
+  }
+}
+
+/* ========== Jitsi ========== */
+function buildRoomName(grade,subject){
+  const g=grade.replace(/\s+/g,"");
+  const s=SUBJECT_TRANSLATIONS[subject] || subject.replace(/\s+/g,"");
+  return `Tadbir_${g}_${s}`;
+}
+let jitsiApi=null;
+function openJitsi(roomName,displayName){
+  closeJitsi();
+  const domain="meet.jit.si";
+  const options={
+    roomName,
+    width:"100%",
+    height:500,
+    parentNode:document.getElementById("jitsiContainer"),
+    userInfo:{displayName}
+  };
+  try {
+    jitsiApi=new JitsiMeetExternalAPI(domain,options);
+  } catch(e) {
+    console.warn("Jitsi API not available locally.", e);
+  }
+  document.getElementById("jitsiWrapper").classList.remove("hidden");
+}
+function closeJitsi(){
+  if(jitsiApi){ jitsiApi.dispose(); jitsiApi=null; }
+  document.getElementById("jitsiWrapper").classList.add("hidden");
+}
+document.getElementById("closeJitsiBtn").addEventListener("click",()=>{ closeJitsi(); });
+
+/* شروع جلسه با پایه + کلاس */
+function startSession(grade, subject, classNumber, teacherIdMaybe){
+  if(!currentUser) return;
+  const teacherId=teacherIdMaybe || currentUser.id;
+
+  const existing=db.sessions.find(
+    s=>s.grade===grade && s.classNumber===Number(classNumber) && s.subject===subject && s.active
+  );
+  if(existing){
+    alert("جلسه‌ای برای این پایه، این کلاس و این درس فعال است.");
+    return;
+  }
+
+  const roomName=buildRoomName(grade,subject)+"_C"+classNumber;
+
+  db.sessions.push({
+    id:createId("sess"),
+    grade,
+    classNumber:Number(classNumber),
+    subject,
+    teacherId,
+    active:true,
+    roomName
+  });
+  saveDB(db);
+
+  const students=db.users.filter(
+    u=>u.role==="student" && u.grade===grade && u.classNumber===Number(classNumber)
+  );
+  const teacher=findUserById(teacherId);
+  const teacherName=teacher?getUserDisplayName(teacher):"معلم";
+  sendNotificationToUsers(
+    students.map(s=>s.id),
+    `معلم ${teacherName} برای پایه ${grade} کلاس ${classNumber} در درس ${subject} جلسه را شروع کرد.`
+  );
+
+  openJitsi(roomName,getUserDisplayName(currentUser));
+  renderWorkspaceMain();
+}
+
+/* پایان جلسه */
+function endSession(sessionId){
+  const session=db.sessions.find(s=>s.id===sessionId);
+  if(!session) return;
+  if(currentUser.role!=="manager" && session.teacherId!==currentUser.id){
+    alert("شما اجازه پایان دادن این جلسه را ندارید.");
+    return;
+  }
+  session.active=false;
+  saveDB(db);
+
+  const students=db.users.filter(
+    u=>u.role==="student" && u.grade===session.grade && u.classNumber===session.classNumber
+  );
+  const teacher=findUserById(session.teacherId);
+  const teacherName=teacher?getUserDisplayName(teacher):"معلم";
+  sendNotificationToUsers(
+    students.map(s=>s.id),
+    `معلم ${teacherName} به درس ${session.subject} (پایه ${session.grade} کلاس ${session.classNumber}) پایان داد`
+  );
+
+  closeJitsi();
+  renderWorkspaceMain();
+}
+
+/* پیوستن به جلسه */
+function joinSession(sessionId){
+  currentView="joinSession";
+  if(!currentUser) return;
+  const session=db.sessions.find(s=>s.id===sessionId && s.active);
+  if(!session){ alert("این جلسه دیگر فعال نیست."); renderWorkspaceMain(); return; }
+  openJitsi(session.roomName,getUserDisplayName(currentUser));
+}
+
+/* ========== کتاب‌ها ========== */
+function renderBooks(){
+  currentView="books";
+  if(!currentUser) return;
+  let grade=null;
+  if(currentUser.role==="student") grade=currentUser.grade;
+  else if(currentUser.role==="teacher"){
+    const gs=getTeacherGrades(currentUser);
+    grade=gs[0] || currentUser.gradeTeaching || "هفتم";
+  }else grade="هفتم";
+  workspaceContent.innerHTML="<h3>دانلود کتاب‌های درسی</h3>";
+  const selectGrade=document.createElement("select");
+  GRADES.forEach(g=>{
+    const opt=document.createElement("option");
+    opt.value=g; opt.textContent=g; if(g===grade) opt.selected=true;
+    selectGrade.appendChild(opt);
+  });
+  workspaceContent.appendChild(selectGrade);
+  const container=document.createElement("div"); container.id="booksContainer";
+  workspaceContent.appendChild(container);
+  selectGrade.addEventListener("change",()=>showBooks(selectGrade.value));
+  function showBooks(g){
+    const books=db.books[g]||{};
+    container.innerHTML="";
+    Object.keys(books).forEach(sub=>{
+      const url=books[sub];
+      const div=document.createElement("div");
+      div.className="card";
+      div.innerHTML=`<b>${sub}</b><br>${url?`<a href="${url}" target="_blank">دانلود کتاب</a>`:"<span class='small'>لینک کتاب ثبت نشده است.</span>"}`;
+      container.appendChild(div);
+    });
+  }
+  showBooks(grade);
+}
+
+/* ========== پروفایل ========== */
+function renderProfile(){
+  currentView="profile";
+  workspaceContent.innerHTML=`
+    <h3>پروفایل کاربری</h3>
+    <p>نام: ${getUserDisplayName(currentUser)}</p>
+    <p>نقش: ${
+      currentUser.role==="student"?"دانش‌آموز":
+      currentUser.role==="teacher"?(currentUser.isSupervisor?"ناظم / کادر":"معلم / کادر"):"مدیر"
+    }</p>
+    <h4>تغییر رمز ورود</h4>
+    <label>رمز جدید
+      <input type="password" id="newPasswordInput">
+    </label>
+    <button class="primary" id="changePasswordBtn">تغییر رمز</button>`;
+  document.getElementById("changePasswordBtn").addEventListener("click",()=>{
+    const newPass=document.getElementById("newPasswordInput").value;
+    if(!newPass){ alert("رمز جدید را وارد کنید."); return; }
+    currentUser.password=newPass;
+    const idx=db.users.findIndex(u=>u.id===currentUser.id);
+    if(idx>=0) db.users[idx]=currentUser;
+    saveDB(db);
+    alert("رمز با موفقیت تغییر کرد.");
+  });
+}
+
+/* ========== تکلیف (معلم → دانش‌آموز) با انتخاب پایه+کلاس و آپلود فایل ========== */
+function renderTeacherHomeworkSend(){
+  currentView="teacherHwSend";
+  if(!currentUser || (currentUser.role!=="teacher" && currentUser.role!=="manager")){
+    workspaceContent.innerHTML="<p>فقط کادر مدرسه می‌تواند از این بخش استفاده کند.</p>"; return;
+  }
+  if(!currentUser.subjects || currentUser.subjects.length===0){
+    workspaceContent.innerHTML="<p>برای این کاربر درس تدریس تعریف نشده است.</p>"; return;
+  }
+  const grades=getTeacherGrades(currentUser);
+  if(grades.length===0){
+    workspaceContent.innerHTML="<p>برای این کاربر پایه‌های تدریس تعریف نشده است.</p>"; return;
+  }
+
+  workspaceContent.innerHTML="<h3>ارسال تکلیف به دانش‌آموزان</h3>";
+
+  const selectGrade=document.createElement("select");
+  grades.forEach(g=>{
+    const opt=document.createElement("option"); opt.value=g; opt.textContent=g; selectGrade.appendChild(opt);
+  });
+
+  const selectClass=document.createElement("select");
+  function refreshClasses(){
+    const g=selectGrade.value;
+    const classes=getTeacherClassesForGrade(currentUser,g);
+    selectClass.innerHTML = classes.length
+      ? classes.map(c=>`<option value="${c}">کلاس ${c}</option>`).join("")
+      : `<option value="">برای این پایه کلاسی ثبت نشده</option>`;
+  }
+  selectGrade.addEventListener("change",refreshClasses);
+  refreshClasses();
+
+  const selectSubject=document.createElement("select");
+  currentUser.subjects.forEach(sub=>{
+    const opt=document.createElement("option"); opt.value=sub; opt.textContent=sub; selectSubject.appendChild(opt);
+  });
+
+  const textArea=document.createElement("textarea");
+  textArea.rows=4; textArea.placeholder="توضیحات / متن تکلیف (اختیاری)...";
+
+  const fileInput=document.createElement("input");
+  fileInput.type="file";
+  fileInput.multiple=true;
+
+  const btn=document.createElement("button");
+  btn.className="primary"; btn.textContent="ارسال تکلیف";
+
+  btn.addEventListener("click",()=>{
+    const grade=selectGrade.value;
+    const classNumber=Number(selectClass.value);
+    const subject=selectSubject.value;
+    const text=textArea.value.trim();
+    const files = Array.from(fileInput.files||[]);
+    if(!grade || !classNumber){ alert("پایه و کلاس را انتخاب کنید."); return; }
+    if(files.length===0){ alert("حداقل یک فایل برای تکلیف انتخاب کنید."); return; }
+
+    const fileInfos = files.map(f=>({
+      name:f.name,
+      type:f.type,
+      url:URL.createObjectURL(f)
+    }));
+
+    db.homeworksFromTeacher.push({
+      id:createId("hwT"),
+      teacherId:currentUser.id,
+      grade,
+      classNumber,
+      subject,
+      text,
+      files:fileInfos,
+      createdAt:nowString()
+    });
+    saveDB(db);
+
+    const students=db.users.filter(
+      u=>u.role==="student" && u.grade===grade && u.classNumber===classNumber
+    );
+    const tName=getUserDisplayName(currentUser);
+    sendNotificationToUsers(
+      students.map(s=>s.id),
+      `معلم ${tName} برای پایه ${grade} کلاس ${classNumber} در درس ${subject} تکلیف ارسال کرده است.`
+    );
+
+    alert("تکلیف ارسال شد.");
+    renderTeacherHomeworkSend();
+  });
+
+  workspaceContent.appendChild(document.createTextNode("پایه:"));
+  workspaceContent.appendChild(selectGrade);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(document.createTextNode("کلاس:"));
+  workspaceContent.appendChild(selectClass);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(document.createTextNode("انتخاب درس:"));
+  workspaceContent.appendChild(selectSubject);
+  workspaceContent.appendChild(textArea);
+  workspaceContent.appendChild(document.createTextNode("فایل‌های تکلیف (آپلود):"));
+  workspaceContent.appendChild(fileInput);
+  workspaceContent.appendChild(btn);
+}
+
+/* ========== مشاهده تکلیف معلم برای دانش‌آموز (با فایل‌های آپلودی) ========== */
+function renderStudentHomeworkView(){
+  currentView="studentHwView";
+  if(!currentUser || currentUser.role!=="student"){
+    workspaceContent.innerHTML="<p>فقط دانش‌آموز می‌تواند از این بخش استفاده کند.</p>"; return;
+  }
+  workspaceContent.innerHTML="<h3>مشاهده تکلیف معلم</h3>";
+  const grade=currentUser.grade;
+  const classNumber=currentUser.classNumber;
+
+  const hws=db.homeworksFromTeacher
+    .filter(hw=>hw.grade===grade && Number(hw.classNumber)===Number(classNumber))
+    .sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+
+  if(hws.length===0){
+    workspaceContent.innerHTML+="<p>تکلیفی ثبت نشده است.</p>";
+    return;
+  }
+
+  hws.forEach(hw=>{
+    const t=findUserById(hw.teacherId);
+    const tName=t?getUserDisplayName(t):"معلم";
+    const div=document.createElement("div");
+    div.className="card";
+
+    let filesHtml="";
+    if(hw.files && hw.files.length){
+      filesHtml = hw.files.map(f=>
+        `<a href="${f.url}" download="${f.name}" target="_blank">${f.name || "فایل"}</a>`
+      ).join("<br>");
+    }
+
+    div.innerHTML=`
+      <b>درس: ${hw.subject}</b> | <span class="small">معلم: ${tName}</span><br>
+      <div class="small">${hw.createdAt}</div>
+      <p>${hw.text||"-"}</p>
+      ${filesHtml ? `<div class="small">فایل‌های پیوست:</div>${filesHtml}` : ""}`;
+    workspaceContent.appendChild(div);
+  });
+}
+
+/* ========== تکلیف (دانش‌آموز → معلم) با پیام ثابت و آپلود فایل ========== */
+function renderStudentHomeworkSend(){
+  currentView="studentHwSend";
+  if(!currentUser || currentUser.role!=="student"){
+    workspaceContent.innerHTML="<p>فقط دانش‌آموز می‌تواند از این بخش استفاده کند.</p>"; 
+    return;
+  }
+
+  workspaceContent.innerHTML="<h3>ارسال تکلیف به معلم</h3>";
+
+  const grade=currentUser.grade;
+  const classNumber=currentUser.classNumber;
+
+  // پایه و کلاس فقط نمایش داده می‌شود
+  const selectGrade=document.createElement("select");
+  selectGrade.innerHTML=`<option value="${grade}">${grade}</option>`;
+  selectGrade.disabled=true;
+
+  const selectClass=document.createElement("select");
+  selectClass.innerHTML=`<option value="${classNumber}">کلاس ${classNumber}</option>`;
+  selectClass.disabled=true;
+
+  // انتخاب معلم
+  const teachers=db.users.filter(
+    u=>(u.role==="teacher"||u.role==="manager") && getTeacherGrades(u).includes(grade)
+  );
+
+  const selectTeacher=document.createElement("select");
+  teachers.forEach(t=>{
+    const opt=document.createElement("option");
+    opt.value=t.id;
+    opt.textContent=getUserDisplayName(t);
+    selectTeacher.appendChild(opt);
+  });
+
+  // انتخاب درس
+  const selectSubject=document.createElement("select");
+  function updateSubjects(){
+    selectSubject.innerHTML="";
+    const teacher=findUserById(selectTeacher.value);
+    const subs=(teacher && teacher.subjects)?teacher.subjects:[];
+    subs.forEach(s=>{
+      const opt=document.createElement("option");
+      opt.value=s;
+      opt.textContent=s;
+      selectSubject.appendChild(opt);
+    });
+  }
+  selectTeacher.addEventListener("change",updateSubjects);
+  updateSubjects();
+
+  // پیام ثابت
+  const fixedMessage = "سلام استاد وقت‌به‌خیر، تکلیفی که گفته بودید را انجام دادم.";
+  const msgTextarea=document.createElement("textarea");
+  msgTextarea.rows=3;
+  msgTextarea.value=fixedMessage;
+  msgTextarea.readOnly=true;
+  msgTextarea.style.background="#f3f4f6";
+
+  // آپلود فایل
+  const fileInput=document.createElement("input");
+  fileInput.type="file";
+  fileInput.multiple=true;
+
+  const btn=document.createElement("button");
+  btn.className="primary";
+  btn.textContent="ارسال تکلیف";
+
+  btn.addEventListener("click",()=>{
+    const teacherId=selectTeacher.value;
+    const subject=selectSubject.value;
+    const files = Array.from(fileInput.files||[]);
+    if(files.length===0){
+      alert("لطفاً حداقل یک فایل یا عکس برای تکلیف انتخاب کنید.");
+      return;
+    }
+
+    const fileInfos = files.map(f=>({
+      name:f.name,
+      type:f.type,
+      url:URL.createObjectURL(f)
+    }));
+
+    db.homeworksFromStudent.push({
+      id:createId("hwS"),
+      studentId:currentUser.id,
+      teacherId,
+      grade,
+      classNumber,
+      subject,
+      text:fixedMessage,
+      files:fileInfos,
+      createdAt:nowString()
+    });
+
+    saveDB(db);
+
+    const stName=getUserDisplayName(currentUser);
+    sendNotificationToUser(
+      teacherId,
+      `دانش‌آموز ${stName} برای درس ${subject} تکلیف ارسال کرده است.`
+    );
+
+    alert("تکلیف ارسال شد.");
+    renderStudentHomeworkSend();
+  });
+
+  workspaceContent.appendChild(document.createTextNode("پایه:"));
+  workspaceContent.appendChild(selectGrade);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(document.createTextNode("کلاس:"));
+  workspaceContent.appendChild(selectClass);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(document.createTextNode("انتخاب معلم:"));
+  workspaceContent.appendChild(selectTeacher);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(document.createTextNode("انتخاب درس:"));
+  workspaceContent.appendChild(selectSubject);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(document.createTextNode("پیام ثابت:"));
+  workspaceContent.appendChild(msgTextarea);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(document.createTextNode("فایل‌های تکلیف (آپلود):"));
+  workspaceContent.appendChild(fileInput);
+  workspaceContent.appendChild(btn);
+}
+
+/* ========== مشاهده تکلیف دانش‌آموز (برای معلم) با انتخاب پایه + کلاس ========== */
+function renderTeacherHomeworkView(){
+  currentView="teacherHwView";
+
+  if(!currentUser || (currentUser.role!=="teacher" && currentUser.role!=="manager")){
+    workspaceContent.innerHTML="<p>فقط کادر مدرسه می‌تواند از این بخش استفاده کند.</p>";
+    return;
+  }
+
+  workspaceContent.innerHTML="<h3>مشاهده تکلیف دانش‌آموز</h3>";
+
+  const grades = getTeacherGrades(currentUser);
+
+  // انتخاب پایه
+  const selectGrade = document.createElement("select");
+  selectGrade.innerHTML = `<option value="">انتخاب پایه</option>` +
+    grades.map(g => `<option value="${g}">${g}</option>`).join("");
+
+  // انتخاب کلاس
+  const selectClass = document.createElement("select");
+  selectClass.innerHTML = `<option value="">ابتدا پایه را انتخاب کنید</option>`;
+
+  const listWrap = document.createElement("div");
+
+  workspaceContent.appendChild(document.createTextNode("پایه: "));
+  workspaceContent.appendChild(selectGrade);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(document.createTextNode("کلاس: "));
+  workspaceContent.appendChild(selectClass);
+  workspaceContent.appendChild(document.createElement("br"));
+
+  workspaceContent.appendChild(listWrap);
+
+  // وقتی پایه انتخاب شد → کلاس‌ها را آپدیت کن
+  selectGrade.addEventListener("change", () => {
+    const g = selectGrade.value;
+    if (!g) {
+      selectClass.innerHTML = `<option value="">ابتدا پایه را انتخاب کنید</option>`;
+      listWrap.innerHTML = "";
+      return;
+    }
+
+    const classes = getTeacherClassesForGrade(currentUser, g);
+    selectClass.innerHTML =
+      `<option value="">انتخاب کلاس</option>` +
+      classes.map(c => `<option value="${c}">کلاس ${c}</option>`).join("");
+
+    listWrap.innerHTML = "";
+  });
+
+  // وقتی کلاس انتخاب شد → تکالیف را نمایش بده
+  selectClass.addEventListener("change", () => {
+    const g = selectGrade.value;
+    const c = Number(selectClass.value);
+
+    if (!g || !c) {
+      listWrap.innerHTML = "";
+      return;
+    }
+
+    const allHw = db.homeworksFromStudent
+      .filter(hw => hw.teacherId === currentUser.id &&
+                    hw.grade === g &&
+                    hw.classNumber === c)
+      .sort((a,b)=>a.createdAt<b.createdAt?1:-1);
+
+    listWrap.innerHTML = "";
+
+    if (allHw.length === 0) {
+      listWrap.innerHTML = "<p>تکلیفی دریافت نشده است.</p>";
+      return;
+    }
+
+    allHw.forEach(hw => {
+      const st = findUserById(hw.studentId);
+      const stName = st ? getUserDisplayName(st) : "دانش‌آموز";
+
+      const fbTextId = createId("fbText");
+
+      const div = document.createElement("div");
+      div.className = "card";
+
+      let filesHtml = "";
+      if (hw.files && hw.files.length) {
+        filesHtml = hw.files.map(f =>
+          `<a href="${f.url}" download="${f.name}" target="_blank">${f.name}</a>`
+        ).join("<br>");
+      }
+
+      div.innerHTML = `
+        <b>${stName}</b> | پایه ${hw.grade} | کلاس ${hw.classNumber} | درس ${hw.subject}<br>
+        <div class="small">${hw.createdAt}</div>
+        <p>${hw.text}</p>
+        ${filesHtml ? `<div class="small">فایل‌ها:</div>${filesHtml}` : ""}
+        <label>بازخورد:
+          <textarea id="${fbTextId}" rows="2"></textarea>
+        </label>
+        <button class="primary" onclick="sendHomeworkFeedback('${hw.id}','${fbTextId}')">ارسال بازخورد</button>
+      `;
+
+      listWrap.appendChild(div);
+    });
+  });
+}
+function sendHomeworkFeedback(homeworkId,textareaId){
+  const hw=db.homeworksFromStudent.find(h=>h.id===homeworkId);
+  if(!hw) return;
+  const text=document.getElementById(textareaId).value.trim();
+  if(!text){ alert("متن بازخورد را وارد کنید."); return; }
+  db.feedbacks.push({
+    id:createId("fb"),
+    teacherId:currentUser.id,
+    studentId:hw.studentId,
+    grade:hw.grade,
+    classNumber:hw.classNumber,
+    subject:hw.subject,
+    text,
+    createdAt:nowString()
+  });
+  saveDB(db);
+  const st=findUserById(hw.studentId);
+  if(st) sendNotificationToUser(st.id,`معلم ${getUserDisplayName(currentUser)} برای درس ${hw.subject} برای شما بازخوردی ارسال کرده است؛ لطفاً مشاهده کنید.`);
+  alert("بازخورد ثبت شد.");
+}
+
+/* ========== بازخورد دانش‌آموز ========== */
+function renderStudentFeedbackView(){
+  currentView="feedback";
+  if(!currentUser || currentUser.role!=="student"){
+    workspaceContent.innerHTML="<p>فقط دانش‌آموز می‌تواند از این بخش استفاده کند.</p>"; return;
+  }
+  workspaceContent.innerHTML="<h3>بازخورد معلم</h3>";
+  const fbList=db.feedbacks.filter(fb=>fb.studentId===currentUser.id);
+  const attList=db.attendance.filter(a=>a.studentId===currentUser.id);
+  if(fbList.length===0 && attList.length===0){
+    workspaceContent.innerHTML+="<p>هنوز بازخوردی ثبت نشده است.</p>"; return;
+  }
+  const bySubject={};
+  fbList.forEach(fb=>{
+    if(!bySubject[fb.subject]) bySubject[fb.subject]={feedbacks:[],attendance:[]};
+    bySubject[fb.subject].feedbacks.push(fb);
+  });
+  attList.forEach(a=>{
+    if(!bySubject[a.subject]) bySubject[a.subject]={feedbacks:[],attendance:[]};
+    bySubject[a.subject].attendance.push(a);
+  });
+  Object.keys(bySubject).forEach(sub=>{
+    const group=bySubject[sub];
+    const div=document.createElement("div");
+    div.className="card";
+    div.innerHTML=`<h4>درس: ${sub}</h4>`;
+    if(group.attendance.length>0){
+      div.innerHTML+="<b>حضور و غیاب / نمره پرسش:</b><br>";
+      group.attendance.forEach(a=>{
+        const statusLabel=a.status==="present"?"حاضر":"غایب";
+        const statusBadge=a.status==="present"?"badge-green":"badge-red";
+        div.innerHTML+=`
+          <div class="list-item">
+            <span class="badge ${statusBadge}">${statusLabel}</span>
+            نمره پرسش: ${a.score ?? "-"}
+            <span class="small">(${a.createdAt})</span>
+          </div>`;
+      });
+    }
+    if(group.feedbacks.length>0){
+      div.innerHTML+="<b>بازخورد تکالیف:</b><br>";
+      group.feedbacks.forEach(fb=>{
+        div.innerHTML+=`
+          <div class="list-item">
+            ${fb.text}
+            <div class="small">${fb.createdAt}</div>
+          </div>`;
+      });
+    }
+    workspaceContent.appendChild(div);
+  });
+}
+
+/* ========== حضور/غیاب با انتخاب پایه + کلاس ========== */
+function renderTeacherFeedback(){
+  currentView="attendance";
+  if(!currentUser || (currentUser.role!=="teacher" && currentUser.role!=="manager")){
+    workspaceContent.innerHTML="<p>فقط کادر مدرسه می‌تواند از این بخش استفاده کند.</p>"; return;
+  }
+  const grades=getTeacherGrades(currentUser);
+  if(grades.length===0){
+    workspaceContent.innerHTML+="<p>برای این کاربر پایه‌های تدریس تعریف نشده است.</p>"; return;
+  }
+  workspaceContent.innerHTML="<h3>بازخورد دادن (حضور، نمره، پرسش)</h3>";
+
+  const selectGrade=document.createElement("select");
+  grades.forEach(g=>{
+    const opt=document.createElement("option"); opt.value=g; opt.textContent=g; selectGrade.appendChild(opt);
+  });
+
+  const selectClass=document.createElement("select");
+
+  function refreshClasses(){
+    const g=selectGrade.value;
+    const classes=getTeacherClassesForGrade(currentUser,g);
+    selectClass.innerHTML = classes.length
+      ? classes.map(c=>`<option value="${c}">کلاس ${c}</option>`).join("")
+      : `<option value="">برای این پایه کلاسی ثبت نشده</option>`;
+    refreshStudents();
+  }
+
+  const selectStudent=document.createElement("select");
+  const selectSubject=document.createElement("select");
+  (currentUser.subjects||[]).forEach(sub=>{
+    const opt=document.createElement("option"); opt.value=sub; opt.textContent=sub; selectSubject.appendChild(opt);
+  });
+  const scoreInput=document.createElement("input");
+  scoreInput.type="number"; scoreInput.placeholder="نمره پرسش";
+
+  function refreshStudents(){
+    const g = selectGrade.value;
+    const c = Number(selectClass.value);
+    const students=db.users.filter(u=>u.role==="student" && u.grade===g && (!c || u.classNumber===c));
+    selectStudent.innerHTML="";
+    students.forEach(st=>{
+      const opt=document.createElement("option"); opt.value=st.id; opt.textContent=getUserDisplayName(st); selectStudent.appendChild(opt);
+    });
+  }
+
+  selectGrade.addEventListener("change",refreshClasses);
+  selectClass.addEventListener("change",refreshStudents);
+  refreshClasses();
+
+  const presentBtn=document.createElement("button");
+  presentBtn.className="primary"; presentBtn.textContent="تیک (حاضر)";
+  const absentBtn=document.createElement("button");
+  absentBtn.className="danger"; absentBtn.textContent="ضربدر (غایب)";
+
+  function registerAttendance(status){
+    const grade=selectGrade.value;
+    const classNumber=Number(selectClass.value);
+    const studentId=selectStudent.value;
+    const subject=selectSubject.value;
+    const score=scoreInput.value?Number(scoreInput.value):null;
+    if(!grade || !classNumber || !studentId){ alert("پایه، کلاس و دانش‌آموز را انتخاب کنید."); return; }
+    db.attendance.push({
+      id:createId("att"),
+      teacherId:currentUser.id,
+      studentId,
+      grade,
+      classNumber,
+      subject,
+      status,
+      score,
+      createdAt:nowString()
+    });
+    saveDB(db);
+    alert("حضور و غیاب / نمره ثبت شد.");
+  }
+  presentBtn.addEventListener("click",()=>registerAttendance("present"));
+  absentBtn.addEventListener("click",()=>registerAttendance("absent"));
+
+  workspaceContent.appendChild(document.createTextNode("پایه:"));
+  workspaceContent.appendChild(selectGrade);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(document.createTextNode("کلاس:"));
+  workspaceContent.appendChild(selectClass);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(document.createTextNode("انتخاب دانش‌آموز:"));
+  workspaceContent.appendChild(selectStudent);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(document.createTextNode("انتخاب درس:"));
+  workspaceContent.appendChild(selectSubject);
+  workspaceContent.appendChild(scoreInput);
+  const row=document.createElement("div");
+  row.className="flex"; row.appendChild(presentBtn); row.appendChild(absentBtn);
+  workspaceContent.appendChild(row);
+}
+
+/* ========== صفحه لیست دانش‌آموزان (معلم/ناظم معلم) ========== */
+function renderStudentListPage(){
+  currentView = "student_list";
+
+  if(!currentUser || (currentUser.role!=="teacher" && currentUser.role!=="manager" && !currentUser.isSupervisor)){
+    workspaceContent.innerHTML="<p>فقط معلم، مدیر یا ناظم می‌تواند این بخش را ببیند.</p>";
+    return;
+  }
+
+  workspaceContent.innerHTML = "<h3>لیست دانش‌آموزان</h3>";
+
+  const selectGrade=document.createElement("select");
+  GRADES.forEach(g=>{
+    const opt=document.createElement("option");
+    opt.value=g;
+    opt.textContent=g;
+    selectGrade.appendChild(opt);
+  });
+
+  const selectClass=document.createElement("select");
+  selectClass.innerHTML="<option value=''>ابتدا پایه را انتخاب کنید</option>";
+
+  selectGrade.addEventListener("change",()=>{
+    const g=selectGrade.value;
+    const classes=[...new Set(
+      db.users.filter(s=>s.role==="student" && s.grade===g).map(s=>s.classNumber)
+    )];
+    selectClass.innerHTML = classes.length
+      ? classes.map(c=>`<option value="${c}">کلاس ${c}</option>`).join("")
+      : `<option value=''>کلاسی یافت نشد</option>`;
+  });
+
+  const btn=document.createElement("button");
+  btn.className="primary";
+  btn.textContent="مشاهده لیست دانش‌آموزان";
+
+  const result=document.createElement("div");
+
+  btn.addEventListener("click",()=>{
+    const g=selectGrade.value;
+    const c=Number(selectClass.value);
+    if(!g || !c){
+      alert("پایه و کلاس را انتخاب کنید.");
+      return;
+    }
+
+    const students=db.users.filter(
+      s=>s.role==="student" && s.grade===g && s.classNumber===c
+    );
+
+    if(students.length===0){
+      result.innerHTML="<p>دانش‌آموزی یافت نشد.</p>";
+      return;
+    }
+
+    result.innerHTML = "";
+    students.forEach(st=>{
+      const div=document.createElement("div");
+      div.className="card";
+      div.textContent = `${st.fullName} (نام کاربری: ${st.username})`;
+      result.appendChild(div);
+    });
+  });
+
+  workspaceContent.appendChild(document.createTextNode("پایه: "));
+  workspaceContent.appendChild(selectGrade);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(document.createTextNode("کلاس: "));
+  workspaceContent.appendChild(selectClass);
+  workspaceContent.appendChild(document.createElement("br"));
+  workspaceContent.appendChild(btn);
+  workspaceContent.appendChild(result);
+}
+
+/* ========== مدیریت کاربران (مدیر) با معلم چندپایه/چندکلاس + ارتقای پایه‌ها ========== */
+function renderManageUsers(){
+  currentView="manageUsers";
+  if(!currentUser || currentUser.role!=="manager"){
+    workspaceContent.innerHTML="<p>فقط مدیر می‌تواند از این بخش استفاده کند.</p>"; return;
+  }
+  workspaceContent.innerHTML="<h3>مدیریت دانش‌آموزان و کادر مدرسه</h3>";
+  const tabs=document.createElement("div");
+  tabs.className="menu-bar";
+
+  const btnList=document.createElement("button"); 
+  btnList.className="secondary"; 
+  btnList.textContent="لیست کاربران";
+
+  const btnAdd=document.createElement("button"); 
+  btnAdd.className="primary"; 
+  btnAdd.textContent="افزودن کاربر جدید";
+
+  const btnUp7to8=document.createElement("button");
+  btnUp7to8.className="secondary";
+  btnUp7to8.textContent="ارتقای هفتم → هشتم";
+
+  const btnUp8to9=document.createElement("button");
+  btnUp8to9.className="secondary";
+  btnUp8to9.textContent="ارتقای هشتم → نهم";
+
+  const btnDelete9=document.createElement("button");
+  btnDelete9.className="danger";
+  btnDelete9.textContent="حذف پایه نهم";
+
+  tabs.appendChild(btnList);
+  tabs.appendChild(btnAdd);
+  tabs.appendChild(btnUp7to8);
+  tabs.appendChild(btnUp8to9);
+  tabs.appendChild(btnDelete9);
+
+  workspaceContent.appendChild(tabs);
+  const container=document.createElement("div");
+  workspaceContent.appendChild(container);
+
+  function showList(){
+    container.innerHTML="<h4>لیست کاربران</h4>";
+    db.users.forEach(u=>{
+      const div=document.createElement("div");
+      div.className="card";
+      const gradesStr = (u.role==="teacher"||u.role==="manager") ? (getTeacherGrades(u).join("، ") || (u.gradeTeaching||"-")) : "";
+      const classesStr = (u.role==="teacher"||u.role==="manager") ? JSON.stringify(u.teachingClasses||{}) : "";
+      div.innerHTML=`
+        <b>${getUserDisplayName(u)}</b> | نقش: ${
+          u.role==="student"?"دانش‌آموز":u.role==="teacher"?"معلم/کادر":"مدیر"
+        } ${u.isSupervisor?"<span class='badge'>ناظم</span>":""}
+        <br>نام کاربری: ${u.username}<br>
+        ${
+          u.role==="student"?
+          `پایه: ${u.grade||"-"} | کلاس: ${u.classNumber||"-"}`:
+          (u.role==="teacher"||u.role==="manager")?
+          `پایه‌های تدریس: ${gradesStr||"-"} | کلاس‌ها: ${classesStr||"-"} | درس‌ها: ${(u.subjects||[]).join("، ")||"-"}`:
+          ""
+        }
+        <br>
+        ${u.id!==currentUser.id?
+          `<button class="secondary" onclick="editUser('${u.id}')">ویرایش</button>
+           <button class="danger" onclick="deleteUser('${u.id}')">حذف</button>`:
+          "<span class='small'>این حساب مدیر فعلی است.</span>"
+        }`;
+      container.appendChild(div);
+    });
+  }
+
+  function showForm(existingUser){
+    const isEdit=!!existingUser;
+    container.innerHTML=`<h4>${isEdit?"ویرایش کاربر":"افزودن کاربر جدید"}</h4>`;
+    const fullName=input("f_fullName");
+    const username=input("f_username");
+    const password=input("f_password");
+    const roleSel=document.createElement("select"); roleSel.id="f_role";
+    roleSel.innerHTML=`
+      <option value="student">دانش‌آموز</option>
+      <option value="teacher">معلم</option>
+      <option value="staff">کادر مدرسه (معلم/ناظم)</option>`;
+    container.appendChild(labelWrap("نام کامل",fullName));
+    container.appendChild(labelWrap("نام کاربری",username));
+    container.appendChild(labelWrap("رمز ورود",password));
+    container.appendChild(labelWrap("نقش",roleSel));
+
+    const studentOptions=document.createElement("div");
+    studentOptions.className="card"; studentOptions.id="studentOptions";
+    studentOptions.innerHTML=`
+      <b>تنظیمات دانش‌آموز</b>
+      <label>پایه
+        <select id="studentGrade">
+          <option value="هفتم">هفتم</option>
+          <option value="هشتم">هشتم</option>
+          <option value="نهم">نهم</option>
+        </select>
+      </label>
+      <label>کلاس (1 تا 10)
+        <input type="number" id="studentClass" min="1" max="10">
+      </label>`;
+
+    const teacherOptions=document.createElement("div");
+    teacherOptions.className="card hidden"; teacherOptions.id="teacherOptions";
+    teacherOptions.innerHTML=`
+      <b>تنظیمات معلم</b>
+      <label>آیا این کاربر معلم باشد؟
+        <select id="isTeacherFlag">
+          <option value="no">خیر</option>
+          <option value="yes" selected>بله</option>
+        </select>
+      </label>
+      <div class="card">
+        <b>پایه‌ها و کلاس‌های تدریس</b>
+        <div class="small">برای هر پایه، اگر تدریس می‌کند تیک بزنید و شماره کلاس‌ها را با کاما وارد کنید (مثل: 1,2,3)</div>
+        <div id="multiGradeGrid" class="grid-3"></div>
+      </div>
+      <label>درس 1
+        <input type="text" id="teacherSubject1" placeholder="مثلاً ریاضی">
+      </label>
+      <label>درس 2 (اختیاری)
+        <input type="text" id="teacherSubject2">
+      </label>
+      <label>درس 3 (اختیاری)
+        <input type="text" id="teacherSubject3">
+      </label>`;
+
+    const supervisorOptions=document.createElement("div");
+    supervisorOptions.className="card hidden"; supervisorOptions.id="supervisorOptions";
+    supervisorOptions.innerHTML=`
+      <b>تنظیمات ناظم</b>
+      <label>آیا ناظم باشد؟
+        <select id="isSupervisorFlag">
+          <option value="no">خیر</option>
+          <option value="yes">بله</option>
+        </select>
+      </label>`;
+
+    container.appendChild(studentOptions);
+    container.appendChild(teacherOptions);
+    container.appendChild(supervisorOptions);
+
+    const multiGrid = teacherOptions.querySelector("#multiGradeGrid");
+    GRADES.forEach(g=>{
+      const row=document.createElement("div");
+      row.className="card";
+      row.innerHTML=`
+        <label class="flex">
+          <input type="checkbox" data-g="${g}" id="chk_${g}">
+          <span>پایه ${g}</span>
+        </label>
+        <label>کلاس‌های پایه ${g} (با کاما): 
+          <input type="text" id="cls_${g}" placeholder="مثلاً 1,2,3">
+        </label>`;
+      multiGrid.appendChild(row);
+    });
+
+    const btn=document.createElement("button");
+    btn.className="primary"; btn.textContent=isEdit?"ذخیره تغییرات":"افزودن کاربر";
+    container.appendChild(btn);
+
+    function refreshOptions(){
+      const role=roleSel.value;
+      if(role==="student"){
+        studentOptions.classList.remove("hidden");
+        teacherOptions.classList.add("hidden");
+        supervisorOptions.classList.add("hidden");
+      }else if(role==="teacher"){
+        studentOptions.classList.add("hidden");
+        teacherOptions.classList.remove("hidden");
+        supervisorOptions.classList.remove("hidden");
+      }else{
+        studentOptions.classList.add("hidden");
+        teacherOptions.classList.remove("hidden");
+        supervisorOptions.classList.remove("hidden");
+      }
+    }
+    roleSel.addEventListener("change",refreshOptions);
+
+    if(isEdit){
+      fullName.value=existingUser.fullName||"";
+      username.value=existingUser.username;
+      password.value=existingUser.password;
+      if(existingUser.role==="student") roleSel.value="student";
+      else if(existingUser.role==="teacher" && existingUser.isSupervisor) roleSel.value="staff";
+      else roleSel.value="teacher";
+    }
+    refreshOptions();
+
+    if(isEdit){
+      if(existingUser.role==="student"){
+        document.getElementById("studentGrade").value=existingUser.grade||"هفتم";
+        document.getElementById("studentClass").value=existingUser.classNumber||1;
+      }else{
+        document.getElementById("isTeacherFlag").value="yes";
+        const TG = getTeacherGrades(existingUser);
+        const TC = existingUser.teachingClasses || {};
+        GRADES.forEach(g=>{
+          const chk = document.getElementById("chk_"+g);
+          const cls = document.getElementById("cls_"+g);
+          chk.checked = TG.includes(g);
+          cls.value = (TC[g]||[]).join(",");
+        });
+        const subs=existingUser.subjects||[];
+        document.getElementById("teacherSubject1").value=subs[0]||"";
+        document.getElementById("teacherSubject2").value=subs[1]||"";
+        document.getElementById("teacherSubject3").value=subs[2]||"";
+        document.getElementById("isSupervisorFlag").value=existingUser.isSupervisor?"yes":"no";
+      }
+    }
+
+    btn.addEventListener("click",()=>{
+      const fn=fullName.value.trim();
+      const un=username.value.trim();
+      const pw=password.value.trim();
+      const roleSelVal=roleSel.value;
+      if(!fn || !un || !pw){ alert("نام، نام کاربری و رمز را وارد کنید."); return; }
+      const duplicate=db.users.find(u=>u.username===un && (!isEdit || u.id!==existingUser.id));
+      if(duplicate){ alert("این نام کاربری قبلاً ثبت شده است."); return; }
+      if(!isEdit && db.users.length>=MAX_USERS){ alert("ظرفیت کاربران پر شده است."); return; }
+
+      const user=isEdit?existingUser:{
+        id:createId("u"), username:un, password:pw, fullName:fn,
+        role:null, isSupervisor:false, grade:null, classNumber:null, subjects:[], gradeTeaching:null,
+        teachingGrades:[], teachingClasses:{}
+      };
+      user.username=un; user.password=pw; user.fullName=fn;
+
+      if(roleSelVal==="student"){
+        user.role="student"; user.isSupervisor=false;
+        user.grade=document.getElementById("studentGrade").value;
+        user.classNumber=Number(document.getElementById("studentClass").value)||1;
+        user.gradeTeaching=null; user.subjects=[];
+        user.teachingGrades=[]; user.teachingClasses={};
+      }else{
+        user.role="teacher";
+        const isTeacherFlag=document.getElementById("isTeacherFlag").value==="yes";
+        const isSupervisorFlag=document.getElementById("isSupervisorFlag").value==="yes";
+        user.isSupervisor=isSupervisorFlag;
+
+        const s1=document.getElementById("teacherSubject1").value.trim();
+        const s2=document.getElementById("teacherSubject2").value.trim();
+        const s3=document.getElementById("teacherSubject3").value.trim();
+        user.subjects=[];
+        if(s1) user.subjects.push(s1);
+        if(s2) user.subjects.push(s2);
+        if(s3) user.subjects.push(s3);
+
+        const teachingGrades=[]; const teachingClasses={};
+        GRADES.forEach(g=>{
+          const chk=document.getElementById("chk_"+g);
+          const val=document.getElementById("cls_"+g).value.trim();
+          if(chk.checked){
+            teachingGrades.push(g);
+            const cls = val? val.split(",").map(x=>parseInt(x.trim())).filter(x=>!isNaN(x)) : [];
+            teachingClasses[g]=cls;
+          }
+        });
+        user.teachingGrades = isTeacherFlag ? teachingGrades : [];
+        user.teachingClasses = isTeacherFlag ? teachingClasses : {};
+        user.gradeTeaching = user.teachingGrades[0] || null;
+      }
+
+      if(isEdit){
+        const idx=db.users.findIndex(u=>u.id===user.id);
+        if(idx>=0) db.users[idx]=user;
+      }else db.users.push(user);
+
+      saveDB(db);
+      alert(isEdit?"تغییرات ذخیره شد.":"کاربر جدید ثبت شد.");
+      renderManageUsers();
+    });
+  }
+
+  function labelWrap(title,inputEl){
+    const l=document.createElement("label");
+    l.textContent=title;
+    l.appendChild(inputEl);
+    return l;
+  }
+  function input(id){ const el=document.createElement("input"); el.id=id; return el; }
+
+  btnList.addEventListener("click",showList);
+  btnAdd.addEventListener("click",()=>showForm(null));
+  showList();
+  window.showUserForm = showForm;
+
+  // دکمه‌های تغییر پایه
+  btnUp7to8.addEventListener("click",()=>{
+    db.users.forEach(u=>{
+      if(u.role==="student" && u.grade==="هفتم") u.grade="هشتم";
+    });
+    saveDB(db);
+    alert("همه دانش‌آموزان پایه هفتم به هشتم منتقل شدند.");
+    renderManageUsers();
+  });
+
+  btnUp8to9.addEventListener("click",()=>{
+    db.users.forEach(u=>{
+      if(u.role==="student" && u.grade==="هشتم") u.grade="نهم";
+    });
+    saveDB(db);
+    alert("همه دانش‌آموزان پایه هشتم به نهم منتقل شدند.");
+    renderManageUsers();
+  });
+
+  btnDelete9.addEventListener("click",()=>{
+    db.users = db.users.filter(u=>!(u.role==="student" && u.grade==="نهم"));
+    saveDB(db);
+    alert("همه دانش‌آموزان پایه نهم حذف شدند.");
+    renderManageUsers();
+  });
+}
+function deleteUser(userId){
+  const u=findUserById(userId);
+  if(!u) return;
+  showConfirm("حذف کاربر",`آیا از حذف "${getUserDisplayName(u)}" مطمئن هستید؟`,()=>{
+    db.users=db.users.filter(x=>x.id!==userId);
+    saveDB(db);
+    renderManageUsers();
+  });
+}
+function editUser(userId){
+  const u=findUserById(userId);
+  if(!u) return;
+  renderManageUsers();
+  if(window.showUserForm) window.showUserForm(u);
+}
+
+/* ========== مودال تأیید ساده ========== */
+function showConfirm(title,body,onOk){
+  if(confirm(`${title}\n\n${body}`)) onOk && onOk();
+}
+
+/* ========== بستن منو و نوتیف با کلیک بیرون ========== */
+document.addEventListener("click",(e)=>{
+  if(!menuPanel.contains(e.target) && e.target!==menuButton){
+    menuPanel.classList.add("hidden");
+  }
+  if(!notificationPanel.contains(e.target) && e.target!==bellButton){
+    notificationPanel.classList.add("hidden");
+  }
+});
+
+/****************************************
+* autoRender پیشرفته
+****************************************/
+function renderAttendancePanel(){ renderTeacherFeedback(); }
+function renderStudentFeedback(){ renderStudentFeedbackView(); }
+function renderJoinSession(){ /* وضعیت نمایش Jitsi حفظ شده است */ }
+
+function autoRender() {
+  if (!currentUser) return;
+
+  const newDB = loadDB();
+  let needRerender = false;
+
+  if (JSON.stringify(newDB.notifications) !== JSON.stringify(db.notifications)) needRerender = true;
+  if (JSON.stringify(newDB.users) !== JSON.stringify(db.users)) needRerender = true;
+  if (JSON.stringify(newDB.homeworksFromTeacher) !== JSON.stringify(db.homeworksFromTeacher)) needRerender = true;
+  if (JSON.stringify(newDB.homeworksFromStudent) !== JSON.stringify(db.homeworksFromStudent)) needRerender = true;
+  if (JSON.stringify(newDB.feedbacks) !== JSON.stringify(db.feedbacks)) needRerender = true;
+  if (JSON.stringify(newDB.attendance) !== JSON.stringify(db.attendance)) needRerender = true;
+  if (JSON.stringify(newDB.sessions) !== JSON.stringify(db.sessions)) needRerender = true;
+
+  db = newDB;
+
+  const updatedUser = db.users.find(u => u.id === currentUser.id);
+  if (updatedUser) currentUser = updatedUser;
+
+  updateUserGradeHeader();
+
+  if (needRerender) {
+    if (currentView === "attendance") renderAttendancePanel();
+    if (currentView === "manageUsers") renderManageUsers();
+    if (currentView === "teacherHwSend") renderTeacherHomeworkSend();
+    if (currentView === "teacherHwView") renderTeacherHomeworkView();
+    if (currentView === "studentHwView") renderStudentHomeworkView();
+    if (currentView === "studentHwSend") renderStudentHomeworkSend();
+    if (currentView === "feedback") renderStudentFeedback();
+    if (currentView === "profile") renderProfile();
+    if (currentView === "workspace") renderWorkspaceMain();
+    if (currentView === "joinSession") renderJoinSession();
+    if (currentView === "student_list") renderStudentListPage();
+  }
+}
+
+setInterval(autoRender, 1500);
+
+  </script>
+  
+</body>
+</html>
